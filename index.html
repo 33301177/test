@@ -1,0 +1,674 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>睡眠周期计算器 - 计算最佳入睡起床时间 | Sleep Calculator</title>
+<meta name="description" content="专业睡眠周期计算器，科学计算最佳入睡和起床时间。基于90分钟睡眠周期理论，帮助您在浅睡阶段醒来，减少起床困难。免费在线工具，提升睡眠质量。">
+<meta name="keywords" content="睡眠计算器,睡眠周期计算器,入睡时间计算,起床时间计算,sleep calculator,睡眠质量,科学睡眠">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta property="og:title" content="睡眠周期计算器 - 计算最佳入睡起床时间">
+<meta property="og:description" content="专业睡眠周期计算器，科学计算最佳入睡和起床时间。基于90分钟睡眠周期理论，帮助您在浅睡阶段醒来，减少起床困难。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yourdomain.com/">
+<link rel="canonical" href="https://yourdomain.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="睡眠周期计算器 - 计算最佳入睡起床时间">
+<meta name="twitter:description" content="科学计算最佳入睡和起床时间，提升睡眠质量">
+<link rel="stylesheet" href="sleep-calculator.css?v=2">
+<script type="text/javascript" src="/skin/js/jquery.1.10.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">睡眠周期计算器</h1>
+      <p class="app-subtitle">在浅睡阶段醒来，告别起床困难</p>
+    </div>
+    
+    <!-- Theme segmented control (Dark / System) -->
+    <div class="theme-control">
+      <div class="ios-seg" role="tablist" aria-label="主题选择">
+        <input type="radio" name="theme" id="theme-dark-opt" value="dark">
+        <label for="theme-dark-opt" role="tab">深色</label>
+
+        <input type="radio" name="theme" id="theme-system-opt" value="system">
+        <label for="theme-system-opt" role="tab">系统</label>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="calc-card">
+      <div class="mode-switcher">
+        <button type="button" id="mode-wakeup" class="mode-btn" onclick="switchMode('wakeup')">
+          推荐入睡
+        </button>
+        <button type="button" id="mode-sleep" class="mode-btn" onclick="switchMode('sleep')">
+          推荐起床
+        </button>
+        <button type="button" id="mode-nap" class="mode-btn" onclick="switchMode('nap')">
+          午睡
+        </button>
+      </div>
+
+      <div class="input-group">
+        <input type="time" id="time-input" class="input-field" value="07:00" />
+        <div id="time-tip" class="input-hint">请输入时间</div>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="fall-asleep-time" min="0" value="15" class="input-field" placeholder="入睡耗时（分钟）" />
+        <div id="fall-tip" class="input-hint">入睡耗时，默认15分钟</div>
+      </div>
+
+      <button onclick="handleCalculate()" class="primary-btn" id="calculate-btn">开始计算</button>
+
+      <div id="sleep-result" class="result-container"></div>
+      
+      <!-- Nap tip section -->
+      <div id="nap-tip" class="nap-tip" style="display: none; margin-top: 20px;">
+        <div class="nap-tip-card">
+          <p class="nap-tip-text">建议避免超过30分钟的午睡，以防止醒来后头脑昏沉</p>
+        </div>
+      </div>
+      
+      <!-- Sleep cycle explanation section -->
+      <div id="cycle-explanation" class="cycle-explanation" style="display: none;">
+        <div class="explanation-card">
+          <h3 class="explanation-title">关于睡眠周期</h3>
+          <p class="explanation-text">人类的睡眠由多个约90分钟的周期组成，每个周期包含浅睡、深睡和快速眼动（REM）睡眠阶段。在浅睡阶段醒来会感觉更加清醒，这就是为什么完整睡眠周期如此重要。</p>
+          <p class="explanation-note">* 本工具结果仅供参考，不替代专业医疗建议</p>
+        </div>
+      </div>
+      
+      <!-- Share button section -->
+      <div id="share-section" class="share-section" style="display: none; margin-top: 20px;">
+        <button onclick="shareResult()" class="share-btn primary-btn">分享结果</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <p class="footer-text">科学规划睡眠 · 改善作息质量</p>
+        <p class="footer-note">让每一天都有充沛精力</p>
+      </div>
+      
+      <div class="footer-links">
+        <a href="javascript:void(0)" onclick="openPolicy('privacy')">隐私政策</a>
+        <a href="javascript:void(0)" onclick="openPolicy('terms')">使用条款</a>
+        <a href="javascript:void(0)" onclick="openPolicy('contact')">联系我们</a>
+      </div>
+      
+      <div class="footer-copyright">
+        © 2024 Sleep Calculator
+      </div>
+      
+      <p style="text-align:center;margin-top:20px;">
+        📖 <a href="/sleep-cycle.html">睡眠周期原理详解</a>
+      </p>
+    </div>
+  </footer>
+</div>
+
+<!-- Policy Modal -->
+<div id="policy-modal" class="policy-modal" style="display:none;">
+  <div class="policy-mask" onclick="closePolicy()"></div>
+
+  <div class="policy-panel" role="dialog" aria-modal="true" aria-labelledby="policy-title">
+    <div class="policy-head">
+      <div id="policy-title" class="policy-title">隐私政策</div>
+      <button class="policy-close" onclick="closePolicy()" aria-label="关闭">×</button>
+    </div>
+    <div id="policy-body" class="policy-body"></div>
+  </div>
+</div>
+
+<script>
+var currentMode = 'wakeup';
+
+function pad(n) {
+  return (n < 10 ? '0' : '') + n;
+}
+
+function setModeButtonStyle(activeBtn, inactiveBtn) {
+  activeBtn.classList.add('active');
+  inactiveBtn.classList.remove('active');
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+
+  var pageTitle = document.querySelector('.app-title');
+  var pageSubtitle = document.querySelector('.app-subtitle');
+  var timeInput = document.getElementById('time-input');
+  var timeTip = document.getElementById('time-tip');
+  var calculateBtn = document.getElementById('calculate-btn');
+  var wakeupBtn = document.getElementById('mode-wakeup');
+  var sleepBtn = document.getElementById('mode-sleep');
+  var napBtn = document.getElementById('mode-nap');
+  var resultContainer = document.getElementById('sleep-result');
+  var explanationSection = document.getElementById('cycle-explanation');
+  var shareSection = document.getElementById('share-section');
+  var napTipSection = document.getElementById('nap-tip');
+
+  resultContainer.innerHTML = '';
+  explanationSection.style.display = 'none';
+  shareSection.style.display = 'none';
+  napTipSection.style.display = 'none';
+
+  if (mode === 'wakeup') {
+    pageTitle.innerText = '睡眠周期计算器';
+    pageSubtitle.innerText = '输入起床时间，推荐入睡时间';
+    timeInput.value = '07:00';
+    timeTip.innerText = '请输入起床时间';
+    calculateBtn.innerText = '开始计算';
+    setModeButtonStyle(wakeupBtn, sleepBtn);
+    setModeButtonStyle(wakeupBtn, napBtn);
+  } else if (mode === 'sleep') {
+    pageTitle.innerText = '睡眠周期计算器';
+    pageSubtitle.innerText = '输入入睡时间，推荐起床时间';
+    timeInput.value = '23:00';
+    timeTip.innerText = '请输入入睡时间';
+    calculateBtn.innerText = '开始计算';
+    setModeButtonStyle(sleepBtn, wakeupBtn);
+    setModeButtonStyle(sleepBtn, napBtn);
+  } else if (mode === 'nap') {
+    pageTitle.innerText = '午睡时间计算';
+    pageSubtitle.innerText = '选择开始午睡的时间，获取推荐醒来时间';
+    timeInput.value = '14:00';
+    timeTip.innerText = '请输入开始午睡时间';
+    calculateBtn.innerText = '开始计算';
+    setModeButtonStyle(napBtn, wakeupBtn);
+    setModeButtonStyle(napBtn, sleepBtn);
+    napTipSection.style.display = 'block';
+  }
+}
+
+function handleCalculate() {
+  if (currentMode === 'wakeup') {
+    calculateSleep();
+  } else if (currentMode === 'sleep') {
+    calculateWakeup();
+  } else if (currentMode === 'nap') {
+    calculateNap();
+  }
+  
+  // Show explanation and share button after calculation
+  document.getElementById('cycle-explanation').style.display = 'block';
+  document.getElementById('share-section').style.display = 'block';
+}
+
+function calculateSleep() {
+  var wakeup = document.getElementById('time-input').value;
+  var fallAsleepInput = document.getElementById('fall-asleep-time').value;
+  var fallAsleepTime = parseInt(fallAsleepInput, 10);
+
+  if (!wakeup) {
+    alert('请选择时间');
+    return;
+  }
+
+  if (isNaN(fallAsleepTime)) fallAsleepTime = 15;
+
+  var parts = wakeup.split(':');
+  var hour = parseInt(parts[0], 10);
+  var minute = parseInt(parts[1], 10);
+  var totalMinutes = hour * 60 + minute;
+
+  var bestCycle = 5;
+
+  // 推荐顺序
+  var otherCycles = [5.5, 4, 6];
+
+  var resultHTML = '<div class="result-wrapper">';
+
+  // 最推荐（5个周期）
+  var bestSleepMinutes = totalMinutes - bestCycle * 90 - fallAsleepTime;
+  while (bestSleepMinutes < 0) bestSleepMinutes += 24 * 60;
+
+  var bestH = Math.floor(bestSleepMinutes / 60) % 24;
+  var bestM = bestSleepMinutes % 60;
+
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">最推荐</h3>';
+  resultHTML += '<div class="best-result-card">';
+  resultHTML += '<div class="best-time">' + pad(bestH) + ':' + pad(bestM) + '</div>';
+  resultHTML += '<div class="best-desc">适合睡满 ' + bestCycle + ' 个周期（约 ' + (bestCycle * 1.5) + ' 小时）</div>';
+  resultHTML += '</div>';
+  resultHTML += '</div>';
+
+  // 其他可选
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">其他可选</h3>';
+  resultHTML += '<div class="other-results">';
+
+  for (var i = 0; i < otherCycles.length; i++) {
+    var c = otherCycles[i];
+
+    var sleepMinutes = totalMinutes - (c * 90) - fallAsleepTime;
+    while (sleepMinutes < 0) sleepMinutes += 24 * 60;
+
+    var sleepHour = Math.floor(sleepMinutes / 60) % 24;
+    var sleepMin = sleepMinutes % 60;
+
+    resultHTML += '<div class="other-result-item">';
+    resultHTML += '<div class="other-time">' + pad(sleepHour) + ':' + pad(sleepMin) + '</div>';
+    resultHTML += '<div class="other-desc">适合 ' + c + ' 个周期（约 ' + (c * 1.5) + ' 小时）</div>';
+    resultHTML += '</div>';
+  }
+
+  resultHTML += '</div></div></div>';
+
+  document.getElementById('sleep-result').innerHTML = resultHTML;
+}
+
+function calculateWakeup() {
+  var sleep = document.getElementById('time-input').value;
+  var fallAsleepInput = document.getElementById('fall-asleep-time').value;
+  var fallAsleepTime = parseInt(fallAsleepInput, 10);
+
+  if (!sleep) {
+    alert('请选择时间');
+    return;
+  }
+
+  if (isNaN(fallAsleepTime)) fallAsleepTime = 15;
+
+  var parts = sleep.split(':');
+  var hour = parseInt(parts[0], 10);
+  var minute = parseInt(parts[1], 10);
+  var totalMinutes = hour * 60 + minute + fallAsleepTime;
+
+  var bestCycle = 5;
+
+  // 推荐顺序
+  var otherCycles = [5.5, 4, 6];
+
+  var resultHTML = '<div class="result-wrapper">';
+
+  // 最推荐（5个周期）
+  var bestWakeMinutes = totalMinutes + bestCycle * 90;
+  var bestH = Math.floor(bestWakeMinutes / 60) % 24;
+  var bestM = bestWakeMinutes % 60;
+
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">最推荐</h3>';
+  resultHTML += '<div class="best-result-card">';
+  resultHTML += '<div class="best-time">' + pad(bestH) + ':' + pad(bestM) + '</div>';
+  resultHTML += '<div class="best-desc">适合睡满 ' + bestCycle + ' 个周期（约 ' + (bestCycle * 1.5) + ' 小时）</div>';
+  resultHTML += '</div>';
+  resultHTML += '</div>';
+
+  // 其他可选
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">其他可选</h3>';
+  resultHTML += '<div class="other-results">';
+
+  for (var i = 0; i < otherCycles.length; i++) {
+    var c = otherCycles[i];
+
+    var wakeMinutes = totalMinutes + (c * 90);
+    var wakeHour = Math.floor(wakeMinutes / 60) % 24;
+    var wakeMin = wakeMinutes % 60;
+
+    resultHTML += '<div class="other-result-item">';
+    resultHTML += '<div class="other-time">' + pad(wakeHour) + ':' + pad(wakeMin) + '</div>';
+    resultHTML += '<div class="other-desc">适合 ' + c + ' 个周期（约 ' + (c * 1.5) + ' 小时）</div>';
+    resultHTML += '</div>';
+  }
+
+  resultHTML += '</div></div></div>';
+
+  document.getElementById('sleep-result').innerHTML = resultHTML;
+}
+
+function calculateNap() {
+  var napStart = document.getElementById('time-input').value;
+  var fallAsleepInput = document.getElementById('fall-asleep-time').value;
+  var fallAsleepTime = parseInt(fallAsleepInput, 10);
+
+  if (!napStart) {
+    alert('请选择开始午睡时间');
+    return;
+  }
+
+  if (isNaN(fallAsleepTime)) fallAsleepTime = 15;
+
+  var parts = napStart.split(':');
+  var hour = parseInt(parts[0], 10);
+  var minute = parseInt(parts[1], 10);
+  var totalMinutes = hour * 60 + minute + fallAsleepTime;
+
+  // Nap durations in minutes
+  var napDurations = [
+    { duration: 20, label: '20分钟', desc: '快速恢复（推荐）' },
+    { duration: 40, label: '40分钟', desc: '轻度恢复' },
+    { duration: 90, label: '90分钟', desc: '完整周期' }
+  ];
+
+  var resultHTML = '<div class="result-wrapper">';
+
+  // Best nap recommendation (20 minutes)
+  var bestNapMinutes = totalMinutes + napDurations[0].duration;
+  var bestH = Math.floor(bestNapMinutes / 60) % 24;
+  var bestM = bestNapMinutes % 60;
+
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">推荐午睡时长</h3>';
+  resultHTML += '<div class="best-result-card">';
+  resultHTML += '<div class="best-time">' + pad(bestH) + ':' + pad(bestM) + '</div>';
+  resultHTML += '<div class="best-desc">' + napDurations[0].label + ' - ' + napDurations[0].desc + '</div>';
+  resultHTML += '</div>';
+  resultHTML += '</div>';
+
+  // Other nap options
+  resultHTML += '<div class="result-section">';
+  resultHTML += '<h3 class="result-label">其他选择</h3>';
+  resultHTML += '<div class="other-results">';
+
+  for (var i = 1; i < napDurations.length; i++) {
+    var napMinutes = totalMinutes + napDurations[i].duration;
+    var napHour = Math.floor(napMinutes / 60) % 24;
+    var napMin = napMinutes % 60;
+
+    resultHTML += '<div class="other-result-item">';
+    resultHTML += '<div class="other-time">' + pad(napHour) + ':' + pad(napMin) + '</div>';
+    resultHTML += '<div class="other-desc">' + napDurations[i].label + ' - ' + napDurations[i].desc + '</div>';
+    resultHTML += '</div>';
+  }
+
+  resultHTML += '</div></div></div>';
+
+  document.getElementById('sleep-result').innerHTML = resultHTML;
+}
+
+// Function to share results
+async function shareResult() {
+  const timeInput = document.getElementById('time-input').value;
+  const resultContainer = document.getElementById('sleep-result');
+  
+  if (!resultContainer.innerHTML.trim()) {
+    alert('请先进行计算');
+    return;
+  }
+  
+  // Get the displayed results
+  const bestTimeElement = resultContainer.querySelector('.best-time');
+  const bestDescElement = resultContainer.querySelector('.best-desc');
+  
+  let shareText = '';
+  if (currentMode === 'wakeup') {
+    shareText = `睡眠计算器结果：如果想在${timeInput}起床，建议在${bestTimeElement ? bestTimeElement.textContent : 'N/A'}入睡，这样可以睡满${bestDescElement ? bestDescElement.textContent.match(/\d+ 个周期/)[0] : 'N/A'}，醒来更轻松！\n\n晚安，好梦 🌙`;
+  } else if (currentMode === 'sleep') {
+    shareText = `睡眠计算器结果：如果在${timeInput}入睡，建议在${bestTimeElement ? bestTimeElement.textContent : 'N/A'}起床，这样可以睡满${bestDescElement ? bestDescElement.textContent.match(/\d+ 个周期/)[0] : 'N/A'}，醒来更轻松！\n\n晚安，好梦 🌙`;
+  } else if (currentMode === 'nap') {
+    shareText = `午睡计算器结果：如果在${timeInput}开始午睡，建议在${bestTimeElement ? bestTimeElement.textContent : 'N/A'}醒来，午睡${bestDescElement ? bestDescElement.textContent.split(' - ')[0] : 'N/A'}，醒来更轻松！\n\n晚安，好梦 🌙`;
+  }
+  
+  // Try to use Web Share API if available
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: '睡眠周期计算器',
+        text: shareText,
+        url: window.location.href
+      });
+    } catch (err) {
+      // Fallback to copying to clipboard
+      copyToClipboard(shareText);
+    }
+  } else {
+    // Fallback to copying to clipboard
+    copyToClipboard(shareText);
+  }
+}
+
+// Fallback function to copy text to clipboard
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('结果已复制到剪贴板，快去分享吧！');
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+      fallbackCopyTextToClipboard(text);
+    });
+  } else {
+    fallbackCopyTextToClipboard(text);
+  }
+}
+
+// Fallback method for older browsers
+function fallbackCopyTextToClipboard(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  
+  // Avoid scrolling to bottom
+  textArea.style.top = "0";
+  textArea.style.left = "0";
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  
+  try {
+    const successful = document.execCommand('copy');
+    if (successful) {
+      alert('结果已复制到剪贴板，快去分享吧！');
+    } else {
+      prompt('请手动复制以下内容:', text);
+    }
+  } catch (err) {
+    prompt('请手动复制以下内容:', text);
+  }
+  
+  document.body.removeChild(textArea);
+}
+
+switchMode('wakeup');
+</script>
+
+<!-- Theme controller (dark/system) -->
+<script>
+(function(){
+  const STORAGE_KEY = 'theme-mode'; // 'dark' | 'system'
+  const root = document.documentElement;
+
+  const elDark   = document.getElementById('theme-dark-opt');
+  const elSystem = document.getElementById('theme-system-opt');
+
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function systemPrefersDark(){
+    return !!(mq && mq.matches);
+  }
+
+  function getSaved(){
+    const v = localStorage.getItem(STORAGE_KEY);
+    return (v === 'dark' || v === 'system') ? v : null;
+  }
+
+  function setSaved(mode){
+    localStorage.setItem(STORAGE_KEY, mode);
+  }
+
+  function applyTheme(mode){
+    const effectiveDark = (mode === 'dark') ? true : systemPrefersDark();
+    root.classList.toggle('dark', effectiveDark);
+
+    if (mode === 'dark' && elDark) elDark.checked = true;
+    if (mode === 'system' && elSystem) elSystem.checked = true;
+  }
+
+  const saved = getSaved() || 'system';
+  applyTheme(saved);
+
+  function onPick(mode){
+    setSaved(mode);
+    applyTheme(mode);
+  }
+
+  elDark && elDark.addEventListener('change', () => elDark.checked && onPick('dark'));
+  elSystem && elSystem.addEventListener('change', () => elSystem.checked && onPick('system'));
+
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', () => {
+      const cur = getSaved() || 'system';
+      if (cur === 'system') applyTheme('system');
+    });
+  } else if (mq && mq.addListener) {
+    mq.addListener(() => {
+      const cur = getSaved() || 'system';
+      if (cur === 'system') applyTheme('system');
+    });
+  }
+})();
+</script>
+
+<script>
+const policyText = {
+  privacy: `
+    <p>本工具为个人开发者提供的睡眠时间计算服务。我们非常重视你的隐私。</p>
+
+    <h4>1. 我们收集什么信息</h4>
+    <ul>
+      <li>你在页面输入的起床时间、入睡耗时（仅用于本地计算结果）。</li>
+    </ul>
+
+    <h4>2. 我们如何使用信息</h4>
+    <p>用于计算推荐上床时间并展示给你，不用于其他目的。所有计算均在本地完成，不会上传任何数据。</p>
+
+    <h4>3. 数据存储与分享</h4>
+    <p>本工具不主动收集或存储你的个人信息，也不会向第三方出售或共享你的数据。</p>
+
+    <h4>4. 第三方服务</h4>
+    <p>本工具不使用任何第三方分析或广告服务。</p>
+
+    <h4>5. 联系方式</h4>
+    <p>如有问题，请通过"联系我们"与我联系。</p>
+  `,
+  terms: `
+    <p>使用本工具即表示你同意以下条款：</p>
+    <ul>
+      <li>本工具结果仅供参考，不构成医疗建议。</li>
+      <li>你应根据自身情况合理安排作息，本工具不承担任何健康风险责任。</li>
+      <li>我们保留随时修改功能与条款的权利，恕不另行通知。</li>
+      <li>请勿滥用本工具或将其用于非法用途。</li>
+    </ul>
+  `,
+  contact: `
+    <p>感谢您使用我们的睡眠周期计算器！</p>
+    
+    <h4>联系方式</h4>
+    <ul>
+      <li>邮箱：<strong>3330117760@qq.com</strong></li>
+    </ul>
+    
+    <h4>反馈与建议</h4>
+    <p>如果您有任何功能建议、技术问题或合作意向，欢迎通过以上方式联系我们。我们致力于持续改进产品体验，为您提供更好的服务。</p>
+    
+    <h4>技术支持</h4>
+    <p>如遇到使用问题，请详细描述您的设备型号、浏览器版本及具体问题，我们将尽快为您解答。</p>
+  `
+};
+
+function openPolicy(type){
+  const modal = document.getElementById('policy-modal');
+  const title = document.getElementById('policy-title');
+  const body  = document.getElementById('policy-body');
+
+  title.textContent = type === 'privacy' ? '隐私政策' : (type === 'terms' ? '使用条款' : '联系我们');
+  body.innerHTML = policyText[type] || '';
+
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden'; // 防止背景滚动
+}
+
+function closePolicy(){
+  document.getElementById('policy-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ESC 关闭
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closePolicy();
+});
+</script>
+
+<style>
+.nap-tip-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.nap-tip-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Dark mode styles for new elements */
+html.dark .nap-tip-card {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+}
+
+html.dark .nap-tip-text {
+  color: var(--text-secondary);
+}
+</style>
+
+<section style="margin-top:40px; padding:20px; background:#fff; border-radius:16px;">
+<h2>常见问题（FAQ）</h2>
+
+<h3>睡眠周期计算器靠谱吗？</h3>
+<p>大多数睡眠周期计算器基于90分钟睡眠周期理论，对大部分人是有效的。但由于个体差异，建议结合自身情况调整。</p>
+
+<h3>睡眠周期怎么算？</h3>
+<p>通常以90分钟为一个周期，根据起床时间倒推或入睡时间正推，计算完整周期，从而在浅睡阶段醒来。</p>
+
+<h3>为什么睡8小时还是很困？</h3>
+<p>可能是因为你在深度睡眠阶段被唤醒，导致睡眠惯性，即使时间足够也会感觉疲惫。</p>
+
+<h3>每天睡6小时可以吗？</h3>
+<p>部分人可以适应，但一般建议保证4–6个完整睡眠周期（约6–9小时），以获得更好的恢复效果。</p>
+
+<h3>睡几个周期最合适？</h3>
+<p>通常建议5个周期（约7.5小时），这是大多数人感觉最舒服的睡眠时长。</p>
+
+<h3>午睡多久最科学？</h3>
+<p>建议20分钟快速恢复精力，或90分钟完成一个完整周期，避免30–60分钟导致更困。</p>
+
+<h3>为什么算出来的入睡时间很晚？</h3>
+<p>因为计算的是完整睡眠周期，目的是让你在浅睡阶段醒来，而不是简单凑够睡眠时长。</p>
+
+<h3>最佳起床时间怎么确定？</h3>
+<p>应该在完整睡眠周期结束时醒来，可以使用睡眠周期计算器快速计算。</p>
+
+<h3>睡眠周期一定是90分钟吗？</h3>
+<p>不是固定值，一般在80–110分钟之间，90分钟只是平均值。</p>
+
+<h3>如何用睡眠周期计算器改善作息？</h3>
+<p>固定起床时间，通过计算器找到合适的入睡时间，并坚持规律作息。</p>
+
+<p style="text-align:center;margin-top:20px;">
+👉 <a href="/">立即使用睡眠周期计算器</a>
+</p>
+
+<p style="text-align:center;">
+📖 <a href="/sleep-cycle.html">查看睡眠周期完整原理</a>
+</p>
+
+</section>
+</body>
+</html>
